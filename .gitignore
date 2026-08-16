@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------------
+# Secrets — never commit.
+# Settings live in config.txt, which IS committed and holds no secrets.
+# ---------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Unrelated sibling project kept in the same folder. It contains live
+# credentials in local.settings.json, so it must stay out of this repo.
+PowerBiMonitor/
+
+# ---------------------------------------------------------------------
+# Generated output
+# ---------------------------------------------------------------------
+PowerBI_Reports_*.csv
+*.bak
+
+# ---------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# ---------------------------------------------------------------------
+# Editors and OS
+# ---------------------------------------------------------------------
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

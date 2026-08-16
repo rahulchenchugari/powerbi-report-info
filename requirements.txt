@@ -1,0 +1,7 @@
+msal
+requests
+python-dotenv
+
+# Only needed when PBI_FETCH_SIZE=true (parses the Arrow response from the
+# executeDaxQueries endpoint). Safe to omit otherwise.
+pyarrow

@@ -1,0 +1,94 @@
+# =====================================================================
+# Power BI Report Inventory — settings
+#
+# Plain key=value, one per line. Lines starting with # are ignored.
+# This file holds NO secrets and is safe to commit; credentials live in
+# .env instead.
+#
+# Precedence, highest first:
+#   1. real environment variables
+#   2. .env
+#   3. this file
+#   4. the script's built-in defaults
+#
+# Delete a line to fall back to the built-in default.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# Run behaviour
+# ---------------------------------------------------------------------
+
+# Workspaces processed in parallel.
+PBI_MAX_WORKERS=8
+
+# Where the CSV is written. Leave blank for the script's own folder.
+PBI_OUTPUT_DIR=
+
+# Output file is <prefix><timestamp>.csv
+PBI_CSV_PREFIX=PowerBI_Reports_
+PBI_TIMESTAMP_FORMAT=%Y%m%d_%H%M%S
+
+# utf-8-sig makes Excel render non-ASCII report names correctly.
+# Use utf-8 if a downstream tool chokes on the BOM.
+PBI_CSV_ENCODING=utf-8-sig
+
+# DEBUG, INFO, WARNING or ERROR.
+# DEBUG also logs per-workspace Fabric folder failures.
+PBI_LOG_LEVEL=INFO
+
+# ---------------------------------------------------------------------
+# Output labels
+# ---------------------------------------------------------------------
+
+# Shown for a report sitting directly in the workspace, not in a folder.
+# Blank by default; "(root)" is a common alternative.
+PBI_ROOT_FOLDER_LABEL=
+
+# Shown when a value could not be retrieved.
+PBI_NA_LABEL=N/A
+
+# ---------------------------------------------------------------------
+# Timeouts and paging (seconds / rows)
+# ---------------------------------------------------------------------
+
+# Without these a stalled socket would hang a worker thread forever.
+PBI_CONNECT_TIMEOUT=5
+PBI_READ_TIMEOUT=30
+
+# Longer, because the size lookup runs a DAX query against the model.
+PBI_DAX_READ_TIMEOUT=90
+
+# Rows per page. The API silently caps values above its own limit.
+PBI_PAGE_SIZE=500
+PBI_ADMIN_PAGE_SIZE=5000
+
+# Refresh the access token this many seconds before it expires.
+PBI_TOKEN_REFRESH_MARGIN=120
+
+# ---------------------------------------------------------------------
+# Semantic model size (the SizeInMB column)
+# ---------------------------------------------------------------------
+
+# Requires Premium/PPU/Fabric capacity. On Pro workspaces every query
+# returns HTTP 401 PowerBINotLicensedException and SizeInMB stays N/A.
+# Also needs pyarrow installed.
+PBI_FETCH_SIZE=false
+
+# Ceiling on DAX queries per minute. The endpoint allows 120 (40 on
+# Pro/PPU), shared across all worker threads.
+PBI_DAX_QPM=100
+
+# ---------------------------------------------------------------------
+# Endpoints — advanced
+#
+# Uncomment and change all six together only when targeting a sovereign
+# cloud (US Government, China), where every hostname differs. Left
+# commented, they track the script's defaults.
+# ---------------------------------------------------------------------
+
+# PBI_AUTHORITY_HOST=https://login.microsoftonline.com
+# PBI_BASE_URL=https://api.powerbi.com/v1.0/myorg
+# PBI_SCOPE=https://analysis.windows.net/powerbi/api/.default
+# PBI_APP_BASE_URL=https://app.powerbi.com
+# PBI_FABRIC_BASE_URL=https://api.fabric.microsoft.com/v1
+# PBI_FABRIC_SCOPE=https://api.fabric.microsoft.com/.default
