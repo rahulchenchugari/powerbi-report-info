@@ -26,9 +26,9 @@ by hand.
 
 | Index | WorkspaceName | FolderPath | ReportName | IncludedInApp | SizeInMB |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Finance | Reports/Monthly | Cash Flow | Yes | 42.18 |
-| 2 | Finance | Reports/Monthly | P&L Summary | No | 18.03 |
-| 3 | Operations | | BOM Master | Yes | N/A |
+| 1 | Finance | Reports/Monthly | Cash | Yes | 42.18 |
+| 2 | Finance | Reports/Monthly | Summary | No | 18.03 |
+| 3 | Operations | | Food | Yes | N/A |
 
 ## Requirements
 
